@@ -2,6 +2,10 @@
 
 A multi-tenant Food Delivery platform (like Foodpanda) built with Python (Django) and PostgreSQL, featuring 30 modules, role-based access control (`customer`, `restaurant`, `rider`, `admin`, `super_admin`), and a single-page AJAX (`fetch`) frontend.
 
+## Why publishing shows the static demo
+
+CodeAIBC's live preview and Publish button only serve **static files** (HTML, CSS, JS). Django server code does not run there. So the published site is the browser demo in `index.html` (root), which uses demo data and `localStorage` — data is saved only in that browser. The full Django backend in this project runs locally as described below.
+
 ## Quick Start (Local Development)
 
 1. Activate the virtual environment:

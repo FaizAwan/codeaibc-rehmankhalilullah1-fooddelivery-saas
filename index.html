@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodDelivery SaaS — Static Demo</title>
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FoodDelivery<span>SaaS</span></div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-badge"></span>
+      <button id="btn-logout" class="btn btn-dark" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main id="auth-screen" class="auth-wrap">
+    <div class="card auth-card">
+      <h1>Welcome</h1>
+      <p class="muted">This is the browser demo. Data is saved in this browser (localStorage). The Django backend runs locally with the steps in README.md.</p>
+      <form id="login-form">
+        <label>Username <input type="text" id="login-username" autocomplete="username" required></label>
+        <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+        <button type="submit" class="btn btn-primary full">Sign In</button>
+      </form>
+      <p class="muted">Demo logins: <b>admin_lb</b>, <b>rest_lb</b>, <b>rider_lb</b>, <b>cust_lb</b> — password <b>DemoPass123!</b></p>
+      <div id="auth-error" class="alert hidden" role="alert"></div>
+    </div>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <nav id="nav-menu" aria-label="Sections"></nav>
+    </aside>
+    <section class="content">
+      <div id="screen-container"></div>
+    </section>
+  </div>
+
+  <script src="js/demo.js"></script>
+</body>
+</html>

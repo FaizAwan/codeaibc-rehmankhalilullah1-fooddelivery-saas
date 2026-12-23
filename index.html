@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FoodDelivery SaaS — Static Demo</title>
+  <title>FoodDelivery SaaS — Multi-Tenant Food Delivery Platform</title>
+  <meta name="description" content="Multi-tenant food delivery SaaS demo: restaurants, menus, cart, orders, riders and role dashboards.">
   <link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
@@ -16,17 +17,31 @@
   </header>
 
   <main id="auth-screen" class="auth-wrap">
-    <div class="card auth-card">
-      <h1>Welcome</h1>
-      <p class="muted">This is the browser demo. Data is saved in this browser (localStorage). The Django backend runs locally with the steps in README.md.</p>
+    <section class="hero">
+      <h1>Run your food delivery business on one platform</h1>
+      <p>Multi-tenant SaaS: restaurants, menus, cart, live orders, riders and role-based dashboards.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#login-card">Sign in to demo</a>
+      </div>
+    </section>
+
+    <section class="feature-row">
+      <div class="card feature"><h3>Multi-tenant</h3><p class="muted">Every business gets isolated data with its own admin, menu and orders.</p></div>
+      <div class="card feature"><h3>Role dashboards</h3><p class="muted">Admin, restaurant, rider and customer each see exactly what they need.</p></div>
+      <div class="card feature"><h3>Order lifecycle</h3><p class="muted">Placed, accepted, picked, delivered — step by step, with cancel reasons.</p></div>
+    </section>
+
+    <section id="login-card" class="card auth-card">
+      <h2>Sign in</h2>
+      <p class="muted">Demo accounts: <b>admin_lb</b>, <b>rest_lb</b>, <b>rider_lb</b>, <b>cust_lb</b> — password <b>DemoPass123!</b></p>
       <form id="login-form">
         <label>Username <input type="text" id="login-username" autocomplete="username" required></label>
         <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
         <button type="submit" class="btn btn-primary full">Sign In</button>
       </form>
-      <p class="muted">Demo logins: <b>admin_lb</b>, <b>rest_lb</b>, <b>rider_lb</b>, <b>cust_lb</b> — password <b>DemoPass123!</b></p>
       <div id="auth-error" class="alert hidden" role="alert"></div>
-    </div>
+      <p class="muted note">Browser demo: data is saved in this browser only (localStorage). The full Django + PostgreSQL backend runs locally — see README.md.</p>
+    </section>
   </main>
 
   <div id="app-shell" class="app-shell hidden">
@@ -38,6 +53,9 @@
     </section>
   </div>
 
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/demo-data.js"></script>
   <script src="js/demo.js"></script>
 </body>
 </html>

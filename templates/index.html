@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodPanda SaaS — Multi-Tenant Food Delivery</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FoodDelivery<span>SaaS</span></div>
+    <div id="user-bar" class="user-bar hidden">
+      <span id="user-badge"></span>
+      <button id="btn-print" class="btn btn-outline" onclick="window.print()">Print Report</button>
+      <button id="btn-logout" class="btn btn-dark">Logout</button>
+    </div>
+  </header>
+
+  <main id="auth-screen" class="auth-container">
+    <div class="card auth-card">
+      <h1>Welcome</h1>
+      <p class="muted">Sign in to your role-specific dashboard (Customer, Restaurant, Rider, Admin, Super Admin).</p>
+      <form id="login-form">
+        <label>Username <input type="text" id="login-username" required></label>
+        <label>Password <input type="password" id="login-password" required></label>
+        <button type="submit" class="btn btn-primary full">Sign In</button>
+      </form>
+      <div id="auth-error" class="alert hidden"></div>
+      <hr>
+      <h3>New Customer? Create Your ID</h3>
+      <form id="customer-signup-form">
+        <label>Username <input type="text" id="cs-username" required></label>
+        <label>Email <input type="email" id="cs-email" required></label>
+        <label>Phone <input type="text" id="cs-phone" placeholder="0300-1234567"></label>
+        <label>Password (8+ chars) <input type="password" id="cs-password" minlength="8" required></label>
+        <button type="submit" class="btn btn-primary full">Create Customer Account</button>
+      </form>
+      <hr>
+      <h3>New Business? (PKR 6,000 / month)</h3>
+      <form id="tenant-signup-form">
+        <label>Business Name <input type="text" id="ts-name" required></label>
+        <label>Admin Username <input type="text" id="ts-username" required></label>
+        <label>Email <input type="email" id="ts-email" required></label>
+        <label>Password (8+ chars) <input type="password" id="ts-password" required></label>
+        <button type="submit" class="btn btn-outline full">Register Business</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <nav id="nav-menu"></nav>
+    </aside>
+    <section class="content">
+      <div id="sub-banner" class="alert hidden"></div>
+      <div id="screen-container"></div>
+    </section>
+  </div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
